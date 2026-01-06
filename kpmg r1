@@ -1,0 +1,93 @@
+|This string, which will consist of only braces, like given in the example,
+and that algorithm should say that whether the given input string or expression is balanced or imbalanced. 
+You have to give an input string, and you have to determine whether that input string is balanced or imbalanced, and the content of the string will be only braces.
+import java.util.Stack;
+
+public class BalancedBraces {
+    public static void main(String[] args) {
+        String input = "{[()]}";  // You can change input to test
+        if (isBalanced(input)) {
+            System.out.println("Balanced");
+        } else {
+            System.out.println("Imbalanced");
+        }
+    }
+
+    // Function to check if braces are balanced
+    public static boolean isBalanced(String str) {
+        Stack<Character> stack = new Stack<>();  // Stack stores opening braces
+
+        for (char ch : str.toCharArray()) {  // Loop through each character
+            // If opening brace, push into stack
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            } 
+            // If closing brace, check matching pair
+            else if (ch == ')' || ch == '}' || ch == ']') {
+                if (stack.isEmpty()) return false; // No matching opening brace
+                char top = stack.pop(); // Remove last opening brace
+                if ((ch == ')' && top != '(') ||
+                    (ch == '}' && top != '{') ||
+                    (ch == ']' && top != '[')) {
+                    return false; // Wrong matching pair
+                }
+            }
+        }
+
+        // If stack is empty at the end, it's balanced
+        return stack.isEmpty();
+    }
+}
+
+
+Is there any other way that we can define the stack?
+import java.util.Stack;
+
+public class BalancedBraces {
+    public static boolean isBalanced(String str) {
+        Stack<Character> stack = new Stack<>();
+
+        for (char ch : str.toCharArray()) {
+            if (ch == '(' || ch == '{' || ch == '[') {
+                stack.push(ch);
+            } else if (ch == ')' || ch == '}' || ch == ']') {
+                if (stack.isEmpty()) return false;
+                char top = stack.pop();
+                if ((ch == ')' && top != '(') ||
+                    (ch == '}' && top != '{') ||
+                    (ch == ']' && top != '[')) {
+                    return false;
+                }
+            }
+        }
+        return stack.isEmpty();
+    }
+
+    public static void main(String[] args) {
+        String input = "[{()}]";   // Test input
+        if (isBalanced(input)) {
+            System.out.println("Balanced");
+        } else {
+            System.out.println("Imbalanced");
+        }
+    }
+}
+You want to find employees within the same department who have the same salary.
+Tables:
+
+Employees(emp_id, name, salary, dept_id)
+
+Departments(dept_id, dept_name)
+
+Output:
+dept_name, salary, emp_names (list of employee names with that salary in that department)
+SELECT dept_id, salary
+FROM Employees
+GROUP BY dept_id, salary
+HAVING COUNT(*) > 1
+
+Q3-future over traditional threading approaches.
+Q4-In a microservice or a service layer, you have 30 million database records which you have fetched. 
+You need to do some processing on it or some computation on it. So, how will you do this efficiently?
+Q5-Do you have any experience in AWS services? Yes, I have. Can you elaborate on what services have you worked on and why it was used? Yes. 
+Q6- I have to, like, create the custom annotation in the Spring Boot. Okay, so first of all, like...
