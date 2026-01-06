@@ -1,0 +1,138 @@
+Q1-Given two strings s and t, return true if t is an anagram of s and false otherwise.  example - input s ="anagram". t="nagaram" output : true 
+example 2- s= "rat", t="car" output- false constraints 1 <= s.length, t.length <=5 *104 s and t consists of lowercase english letter
+Can't we do without sorting?
+class Solution {
+    public boolean isAnagram(String s, String t) {
+        if (s.length() != t.length()) return false;
+
+        int[] freq = new int[26]; // count array for a-z
+
+        // Increment for s, decrement for t
+        for (int i = 0; i < s.length(); i++) {
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+
+        // If any frequency is not 0, not an anagram
+        for (int f : freq) {
+            if (f != 0) return false;
+        }
+        return true;
+    }
+}
+This thing, we cannot do it if the arrays are not sorted? No, no, like, we can do it,
+but I'm not sure about that, so... How can we do it? Just think about it. Like,
+if I don't have to sort it, right? So... Yeah.
+public class AnagramCheck {
+
+    public static boolean isAnagram(String s, String t) {
+        // Step 1: check length
+        if (s.length() != t.length()) return false;
+
+        // Step 2: frequency array for 26 letters
+        int[] freq = new int[26];
+
+        // Step 3: increment for s, decrement for t
+        for (int i = 0; i < s.length(); i++) {
+            freq[s.charAt(i) - 'a']++;
+            freq[t.charAt(i) - 'a']--;
+        }
+
+        // Step 4: validate counts
+        for (int count : freq) {
+            if (count != 0) return false;
+        }
+        return true;
+    }
+
+    // Main method to test
+    public static void main(String[] args) {
+        System.out.println(isAnagram("anagram", "nagaram")); // true
+        System.out.println(isAnagram("rat", "car"));         // false
+        System.out.println(isAnagram("zee", "eze"));         // true
+    }
+}
+
+Q2- What is public, what is void, and what does public static void mean?
+
+Q3- I have posted one more question in the chat. Let's try to solve that as well.
+So you are tasked with finding longest common prefix among the arrays. 
+So you are given an array of strings and you have to find the longest common prefix.
+public class LongestCommonPrefix {
+
+    public static String longestCommonPrefix(String[] strs) {
+        if (strs == null || strs.length == 0) return "";
+
+        String prefix = strs[0];  // take first string as prefix
+
+        for (int i = 1; i < strs.length; i++) {
+            while (strs[i].indexOf(prefix) != 0) { 
+                // shorten prefix until it matches
+                prefix = prefix.substring(0, prefix.length() - 1);
+                if (prefix.isEmpty()) return "";
+            }
+        }
+        return prefix;
+    }
+
+    public static void main(String[] args) {
+        String[] arr1 = {"flower", "flow", "flight"};
+        String[] arr2 = {"dog", "racecar", "car"};
+
+        System.out.println(longestCommonPrefix(arr1)); // fl
+        System.out.println(longestCommonPrefix(arr2)); // ""
+    }
+}
+class Solution {
+    public String longestCommonPrefix(String[] strs) {
+        if (strs == null || strs.length == 0) return "";
+
+        // take first string as initial prefix
+        String prefix = strs[0];
+
+        // compare with all other strings
+        for (int i = 1; i < strs.length; i++) {
+            // shrink prefix until current string starts with it
+            while (strs[i].indexOf(prefix) != 0) {
+                prefix = prefix.substring(0, prefix.length() - 1);
+                if (prefix.isEmpty()) return "";
+            }
+        }
+        return prefix;
+    }
+}
+
+So do you see any bug in this code? Can you think of any bug? Okay, just change flow word to glow. Word flow to glow.
+public class Solution2 {
+    public static String longestCommonPrefix(String[] strs) {
+        if (strs == null || strs.length == 0) return "";
+
+        // Take first string
+        String first = strs[0];
+
+        // Loop through each character of first string
+        for (int i = 0; i < first.length(); i++) {
+            char c = first.charAt(i);
+
+            // Compare with all other strings
+            for (int j = 1; j < strs.length; j++) {
+                // If index exceeds or mismatch found
+                if (i >= strs[j].length() || strs[j].charAt(i) != c) {
+                    return first.substring(0, i);
+                }
+            }
+        }
+        return first;
+    }
+
+    public static void main(String[] args) {
+        String[] strs1 = {"flower", "flow", "flight"};
+        String[] strs2 = {"dog", "racecar", "car"};
+        String[] strs3 = {"flower", "glow", "flight"};
+
+        System.out.println(longestCommonPrefix(strs1)); // fl
+        System.out.println(longestCommonPrefix(strs2)); // ""
+        System.out.println(longestCommonPrefix(strs3)); // ""
+    }
+}
+
